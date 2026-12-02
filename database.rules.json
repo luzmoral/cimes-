@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "clientes": {
+      ".read": "auth != null",
+      "$clientId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['name', 'address']) && newData.child('name').isString() && newData.child('address').isString()"
+      }
+    },
+    "deliveryRecords": {
+      "$monthKey": {
+        ".read": "auth != null",
+        "$recordId": {
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['date', 'day', 'clientId', 'client', 'address', 'truckIndex', 'driver', 'vehicle', 'quantity', 'status', 'createdAt']) && newData.child('date').isString() && newData.child('day').isString() && newData.child('clientId').isString() && newData.child('client').isString() && newData.child('address').isString() && newData.child('truckIndex').isNumber() && newData.child('truckIndex').val() <= 1 && newData.child('driver').isString() && newData.child('vehicle').isString() && newData.child('quantity').isNumber() && newData.child('quantity').val() > 0 && (newData.child('status').val() == 'completed' || newData.child('status').val() == 'failed') && newData.child('createdAt').isNumber()"
+        }
+      }
+    },
+    "routePlans": {
+      "current": {
+        ".read": "auth != null",
+        ".write": "auth != null && newData.exists()",
+        ".validate": "newData.hasChildren(['routes', 'updatedAt']) && newData.child('routes').hasChildren(['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']) && newData.child('updatedAt').isNumber()"
+      }
+    }
+  }
+}
